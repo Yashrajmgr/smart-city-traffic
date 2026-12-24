@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart City Traffic Management System | DAA Mini Project</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232458d6'/%3E%3Ccircle cx='10' cy='11' r='3.5' fill='white'/%3E%3Ccircle cx='22' cy='21' r='3.5' fill='white'/%3E%3Cline x1='10' y1='11' x2='22' y2='21' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-top">
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="32" height="32">
+        <line x1="8" y1="9" x2="24" y2="12" /><line x1="8" y1="9" x2="11" y2="24" />
+        <line x1="24" y1="12" x2="22" y2="25" /><line x1="11" y1="24" x2="22" y2="25" />
+        <circle cx="8" cy="9" r="3.2" /><circle cx="24" cy="12" r="3.2" />
+        <circle cx="11" cy="24" r="3.2" /><circle cx="22" cy="25" r="3.2" />
+      </svg>
+    </div>
+    <div>
+      <h1>Smart City Traffic Management System</h1>
+      <p class="subtitle">B.Tech CSE &middot; Design and Analysis of Algorithms Lab &middot; Mini Project</p>
+    </div>
+  </div>
+  <nav class="container tabs" aria-label="Sections">
+    <a class="tab" href="#dashboard" data-section="dashboard">Dashboard</a>
+    <a class="tab" href="#network" data-section="network">City Road Network</a>
+    <a class="tab" href="#route" data-section="route">Shortest Route</a>
+    <a class="tab" href="#traversal" data-section="traversal">Graph Traversal</a>
+    <a class="tab" href="#traffic" data-section="traffic">Traffic Management</a>
+    <a class="tab" href="#optimization" data-section="optimization">Network Optimization</a>
+    <a class="tab" href="#comparison" data-section="comparison">Algorithm Comparison</a>
+  </nav>
+</header>
+
+<main class="container">
+  <div id="global-error" class="message message-error" hidden></div>
+
+  <!-- ================================================================ DASHBOARD -->
+  <section id="dashboard" class="page">
+    <div class="card intro">
+      <div>
+        <span class="eyebrow">Aim</span>
+        <p class="lead">To design and develop a Smart City Traffic Management System using Design and
+          Analysis of Algorithms (DAA) concepts for efficient route planning, traffic management,
+          and network optimization.</p>
+        <p class="muted">The city road network is modelled as a <strong>weighted undirected graph</strong>.
+          Every module on this page runs a hand-written algorithm on the same fixed sample graph, so all
+          results are deterministic and repeatable.</p>
+      </div>
+      <table class="mapping">
+        <thead><tr><th>City</th><th>Graph</th></tr></thead>
+        <tbody>
+          <tr><td>Intersection</td><td>Vertex (V)</td></tr>
+          <tr><td>Road (two-way)</td><td>Edge (E)</td></tr>
+          <tr><td>Distance / travel time</td><td>Edge weight</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span class="stat-value" id="stat-intersections">-</span><span class="stat-label">Intersections (V)</span></div>
+      <div class="stat"><span class="stat-value" id="stat-roads">-</span><span class="stat-label">Roads (E)</span></div>
+      <div class="stat"><span class="stat-value" id="stat-length">-</span><span class="stat-label">Total road length (km)</span></div>
+      <div class="stat"><span class="stat-value" id="stat-algorithms">-</span><span class="stat-label">DAA algorithms</span></div>
+    </div>
+
+    <h2 class="section-title">Modules</h2>
+    <div class="module-grid">
+      <a class="module-card" href="#network">
+        <span class="module-tag">Graph model</span>
+        <h3>City Road Network</h3>
+        <p>View the intersections, roads and edge weights as a graph and an adjacency table.</p>
+        <span class="module-link">Open &rarr;</span>
+      </a>
+      <a class="module-card" href="#route">
+        <span class="module-tag">Dijkstra</span>
+        <h3>Shortest Route</h3>
+        <p>Find the minimum distance or minimum travel-time route between two intersections.</p>
+        <span class="module-link">Open &rarr;</span>
+      </a>
+      <a class="module-card" href="#traversal">
+        <span class="module-tag">BFS &middot; DFS</span>
+        <h3>Graph Traversal</h3>
+        <p>Explore the network level by level (BFS) or depth first with backtracking (DFS).</p>
+        <span class="module-link">Open &rarr;</span>
+      </a>
+      <a class="module-card" href="#traffic">
+        <span class="module-tag">Greedy</span>
+        <h3>Traffic Management</h3>
+        <p>Allocate limited traffic-control units to the most congested roads first.</p>
+        <span class="module-link">Open &rarr;</span>
+      </a>
+      <a class="module-card" href="#optimization">
+        <span class="module-tag">Prim's MST</span>
+        <h3>Network Optimization</h3>
+        <p>Connect every intersection with the minimum total road length (theoretical).</p>
+        <span class="module-link">Open &rarr;</span>
+      </a>
+      <a class="module-card" href="#comparison">
+        <span class="module-tag">Complexity</span>
+        <h3>Algorithm Comparison</h3>
+        <p>Compare purpose, input, output, time and space complexity of all algorithms.</p>
+        <span class="module-link">Open &rarr;</span>
+      </a>
+    </div>
+
+    <h2 class="section-title">Algorithms used</h2>
+    <div class="card">
+      <ul class="algo-list" id="dashboard-algorithms"></ul>
+    </div>
+  </section>
+
+  <!-- ================================================================ CITY ROAD NETWORK -->
+  <section id="network" class="page" hidden>
+    <div class="page-head">
+      <h2>City Road Network</h2>
+      <p>A fictional city with fixed data. Intersections are vertices, roads are undirected weighted edges.</p>
+    </div>
+
+    <div class="workspace">
+      <div class="card panel">
+        <h3>Graph representation</h3>
+        <dl class="facts">
+          <div><dt>Vertices (V)</dt><dd id="net-v">-</dd></div>
+          <div><dt>Edges (E)</dt><dd id="net-e">-</dd></div>
+          <div><dt>Type</dt><dd>Undirected, weighted</dd></div>
+          <div><dt>Stored as</dt><dd>Adjacency list</dd></div>
+        </dl>
+        <label class="field">
+          <span>Weight shown on roads</span>
+          <select id="net-weight">
+            <option value="distance">Distance (km)</option>
+            <option value="travelTime">Travel time (min)</option>
+          </select>
+        </label>
+        <p class="muted small">The layout is conceptual, not geographically accurate. Neighbour lists are
+          kept in alphabetical order so traversals are repeatable.</p>
+      </div>
+      <div class="card graph-card">
+        <div class="graph" id="graph-network"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Roads (edges)</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>ID</th><th>From</th><th>To</th><th class="num">Distance (km)</th><th class="num">Time (min)</th><th class="num">Traffic (veh/h)</th><th class="num">Capacity (veh/h)</th></tr></thead>
+          <tbody id="roads-table"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Adjacency list</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Intersection</th><th class="num">Degree</th><th>Neighbours (distance km)</th></tr></thead>
+          <tbody id="adjacency-table"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ SHORTEST ROUTE -->
+  <section id="route" class="page" hidden>
+    <div class="page-head">
+      <h2>Shortest Route <span class="pill">Dijkstra's Algorithm</span></h2>
+      <p>Finds the minimum-cost route between two intersections. All weights are positive, which Dijkstra requires.</p>
+    </div>
+
+    <div class="workspace">
+      <div class="card panel">
+        <form id="route-form" novalidate>
+          <label class="field"><span>Source</span><select id="route-source"></select></label>
+          <label class="field"><span>Destination</span><select id="route-destination"></select></label>
+          <label class="field">
+            <span>Minimise</span>
+            <select id="route-metric">
+              <option value="distance">Distance (km)</option>
+              <option value="travelTime">Travel time (min)</option>
+            </select>
+          </label>
+          <details class="closures">
+            <summary>Simulate road closures (optional)</summary>
+            <p class="muted small">Closed roads are removed from the graph before Dijkstra runs.</p>
+            <div class="checkbox-grid" id="route-closures"></div>
+          </details>
+          <button type="submit" class="btn">Find Shortest Route</button>
+        </form>
+        <div id="route-message" class="message" hidden></div>
+        <div id="route-summary" hidden>
+          <dl class="facts">
+            <div><dt>Source</dt><dd id="route-out-source"></dd></div>
+            <div><dt>Destination</dt><dd id="route-out-destination"></dd></div>
+            <div><dt>Total distance</dt><dd id="route-out-distance"></dd></div>
+            <div><dt>Total travel time</dt><dd id="route-out-time"></dd></div>
+            <div><dt>Algorithm</dt><dd>Dijkstra (heapq)</dd></div>
+          </dl>
+          <h4>Step-by-step route</h4>
+          <ol class="route-steps" id="route-steps"></ol>
+        </div>
+      </div>
+      <div class="card graph-card">
+        <div class="graph" id="graph-route"></div>
+        <div class="legend">
+          <span><i class="swatch swatch-path"></i>Shortest path</span>
+          <span><i class="swatch swatch-closed"></i>Closed road</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Dijkstra working</h3>
+        <p class="muted small" id="route-table-note">Run the algorithm to see the order in which vertices were finalised and the final distance table.</p>
+        <div class="table-wrap">
+          <table class="data-table" id="route-table" hidden>
+            <thead><tr><th class="num">Finalised #</th><th>Vertex</th><th class="num" id="route-cost-head">Shortest cost</th><th>Previous vertex</th></tr></thead>
+            <tbody id="route-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h3>How it works</h3>
+        <ol class="how-steps" data-steps="dijkstra"></ol>
+        <div class="complexity" data-complexity="dijkstra"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ TRAVERSAL -->
+  <section id="traversal" class="page" hidden>
+    <div class="page-head">
+      <h2>Graph Traversal <span class="pill">BFS &middot; DFS</span></h2>
+      <p>Visit every intersection reachable from a starting point. Neighbours are always explored in alphabetical order.</p>
+    </div>
+
+    <div class="workspace">
+      <div class="card panel">
+        <form id="traversal-form" novalidate>
+          <label class="field"><span>Starting intersection</span><select id="traversal-start"></select></label>
+          <fieldset class="field">
+            <legend>Algorithm</legend>
+            <div class="segmented">
+              <label><input type="radio" name="traversal-algo" value="bfs" checked><span>BFS (queue)</span></label>
+              <label><input type="radio" name="traversal-algo" value="dfs"><span>DFS (recursion)</span></label>
+            </div>
+          </fieldset>
+          <button type="submit" class="btn">Run Traversal</button>
+        </form>
+        <div id="traversal-message" class="message" hidden></div>
+        <div id="traversal-summary" hidden>
+          <dl class="facts">
+            <div><dt>Algorithm</dt><dd id="traversal-out-algo"></dd></div>
+            <div><dt>Visited</dt><dd id="traversal-out-count"></dd></div>
+          </dl>
+          <h4>Traversal order</h4>
+          <div class="order-chips" id="traversal-order"></div>
+        </div>
+      </div>
+      <div class="card graph-card">
+        <div class="graph" id="graph-traversal"></div>
+        <div class="legend">
+          <span><i class="swatch swatch-visited"></i>Visited (number = visit order)</span>
+          <span><i class="swatch swatch-path"></i>Traversal tree edge</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Traversal steps</h3>
+        <p class="muted small" id="traversal-table-note">Run BFS or DFS to see each step.</p>
+        <div class="table-wrap">
+          <table class="data-table" id="traversal-table" hidden>
+            <thead><tr><th class="num">Step</th><th>Visited</th><th>Reached from</th><th class="num" id="traversal-level-head">Level</th></tr></thead>
+            <tbody id="traversal-table-body"></tbody>
+          </table>
+        </div>
+        <div id="dfs-trace-box" hidden>
+          <h4>DFS visit / backtrack trace</h4>
+          <ol class="trace" id="dfs-trace"></ol>
+        </div>
+      </div>
+      <div class="card">
+        <h3>How it works</h3>
+        <div class="how-tabs">
+          <div>
+            <h4>BFS &mdash; queue, level by level</h4>
+            <ol class="how-steps" data-steps="bfs"></ol>
+            <div class="complexity" data-complexity="bfs"></div>
+          </div>
+          <div>
+            <h4>DFS &mdash; go deep, then backtrack</h4>
+            <ol class="how-steps" data-steps="dfs"></ol>
+            <div class="complexity" data-complexity="dfs"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ TRAFFIC MANAGEMENT -->
+  <section id="traffic" class="page" hidden>
+    <div class="page-head">
+      <h2>Traffic Management <span class="pill">Greedy Algorithm</span></h2>
+      <p>The greedy algorithm repeatedly chooses the locally highest-priority road.</p>
+    </div>
+
+    <div class="workspace">
+      <div class="card panel">
+        <form id="traffic-form" novalidate>
+          <label class="field">
+            <span>Available traffic-control units</span>
+            <input type="number" id="traffic-units" min="0" step="1" value="4">
+          </label>
+          <button type="submit" class="btn">Run Greedy Prioritization</button>
+        </form>
+        <div class="formula">
+          <span class="muted small">Priority rule</span>
+          <strong>congestion score = traffic level &divide; capacity</strong>
+          <span class="muted small">A score above 1.00 means the road carries more vehicles per hour than its capacity.</span>
+        </div>
+        <div id="traffic-message" class="message" hidden></div>
+        <div id="traffic-summary" hidden>
+          <dl class="facts">
+            <div><dt>Units available</dt><dd id="traffic-out-units"></dd></div>
+            <div><dt>Units allocated</dt><dd id="traffic-out-used"></dd></div>
+            <div><dt>Over-capacity roads</dt><dd id="traffic-out-over"></dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="card graph-card">
+        <div class="graph" id="graph-traffic"></div>
+        <div class="legend">
+          <span><i class="swatch swatch-severe"></i>Severe (&gt; 1.00)</span>
+          <span><i class="swatch swatch-heavy"></i>Heavy (0.80&ndash;1.00)</span>
+          <span><i class="swatch swatch-moderate"></i>Moderate (0.50&ndash;0.79)</span>
+          <span><i class="swatch swatch-light"></i>Light (&lt; 0.50)</span>
+          <span><i class="swatch swatch-unit"></i>Unit allocated</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Greedy selection order</h3>
+      <p class="muted small" id="traffic-table-note">Run the greedy algorithm to see the order in which roads are selected.</p>
+      <div class="table-wrap">
+        <table class="data-table" id="traffic-table" hidden>
+          <thead><tr><th class="num">Order</th><th>Road</th><th class="num">Traffic (veh/h)</th><th class="num">Capacity (veh/h)</th><th class="num">Congestion score</th><th>Level</th><th>Allocation</th></tr></thead>
+          <tbody id="traffic-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>How it works</h3>
+        <ol class="how-steps" data-steps="greedy"></ol>
+        <div class="complexity" data-complexity="greedy"></div>
+      </div>
+      <div class="card note">
+        <h3>Is the greedy result optimal?</h3>
+        <p>In this <strong>simplified model</strong> &mdash; each road needs exactly one unit and roads do not affect
+          each other &mdash; picking the highest scores first does maximise the total congestion score covered.</p>
+        <p>Real traffic is dynamic and roads influence each other, so this module demonstrates the
+          <strong>greedy approach</strong>. It is <strong>not</strong> a globally optimal, real-world traffic-control system.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ NETWORK OPTIMIZATION -->
+  <section id="optimization" class="page" hidden>
+    <div class="page-head">
+      <h2>Network Optimization <span class="pill">Prim's MST</span></h2>
+      <p>Find a minimum-cost set of roads that connects all intersections without cycles.</p>
+    </div>
+
+    <div class="workspace">
+      <div class="card panel">
+        <form id="mst-form" novalidate>
+          <label class="field"><span>Start Prim from</span><select id="mst-start"></select></label>
+          <button type="submit" class="btn">Generate Minimum Spanning Tree</button>
+        </form>
+        <p class="muted small">With all distances different, the MST is unique: any start gives the same edges and cost (only the selection order changes).</p>
+        <div id="mst-message" class="message" hidden></div>
+        <div id="mst-summary" hidden>
+          <dl class="facts">
+            <div><dt>Total MST cost</dt><dd id="mst-out-cost"></dd></div>
+            <div><dt>Edges selected</dt><dd id="mst-out-edges"></dd></div>
+            <div><dt>Algorithm</dt><dd>Prim (heapq)</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="card graph-card">
+        <div class="graph" id="graph-mst"></div>
+        <div class="legend">
+          <span><i class="swatch swatch-path"></i>MST edge</span>
+          <span><i class="swatch swatch-unused"></i>Not in MST</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="optimization-box" hidden>
+      <h3>Theoretical Network Optimization</h3>
+      <div class="stats stats-inline">
+        <div class="stat"><span class="stat-value" id="opt-original">-</span><span class="stat-label">Original total road length (km)</span></div>
+        <div class="stat"><span class="stat-value" id="opt-mst">-</span><span class="stat-label">MST total length (km)</span></div>
+        <div class="stat"><span class="stat-value" id="opt-saving">-</span><span class="stat-label">Potential saving (km)</span></div>
+        <div class="stat"><span class="stat-value" id="opt-percent">-</span><span class="stat-label">Saving (%)</span></div>
+      </div>
+      <p class="muted small">saving = original cost &minus; MST cost. This is a theoretical minimum-cost connection plan
+        (e.g. for laying cables or planning a minimal road network), not a real-world infrastructure decision.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Edges in selection order</h3>
+        <p class="muted small" id="mst-table-note">Generate the MST to see which edge Prim selects at each step.</p>
+        <div class="table-wrap">
+          <table class="data-table" id="mst-table" hidden>
+            <thead><tr><th class="num">Step</th><th>Road</th><th>Tree vertex &rarr; new vertex</th><th class="num">Weight (km)</th></tr></thead>
+            <tbody id="mst-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h3>How it works</h3>
+        <ol class="how-steps" data-steps="prim"></ol>
+        <div class="complexity" data-complexity="prim"></div>
+      </div>
+    </div>
+
+    <div class="card note">
+      <h3>MST is not the same as shortest path</h3>
+      <p>An <strong>MST minimises the total cost of connecting all intersections</strong>. Dijkstra minimises the
+        cost of the route between <strong>one pair</strong> of intersections. The MST does not necessarily contain the shortest route.</p>
+      <p>Example from this city: the direct road Market &ndash; Central Square (3.8 km) is <em>not</em> in the MST.
+        Using only MST roads, Market &rarr; Bus Stand &rarr; Hospital &rarr; Central Square is 9.9 km, while Dijkstra finds 3.8 km.</p>
+    </div>
+  </section>
+
+  <!-- ================================================================ COMPARISON -->
+  <section id="comparison" class="page" hidden>
+    <div class="page-head">
+      <h2>Algorithm Comparison</h2>
+      <p>V = number of intersections, E = number of roads. Complexities describe the code in this project.</p>
+    </div>
+
+    <div class="card">
+      <div class="table-wrap">
+        <table class="data-table comparison-table">
+          <thead><tr><th>Algorithm</th><th>Purpose</th><th>Input</th><th>Output</th><th>Time Complexity</th><th>Space Complexity</th></tr></thead>
+          <tbody id="comparison-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <h2 class="section-title">Why these complexities?</h2>
+    <div class="module-grid" id="complexity-reasons"></div>
+
+    <div class="grid-2">
+      <div class="card note">
+        <h3>BFS vs DFS</h3>
+        <p>Both visit every reachable intersection in O(V + E). BFS uses a queue and finds the route with the
+          <strong>fewest roads</strong> in an unweighted sense. DFS uses recursion (a stack) and goes deep before backtracking.</p>
+      </div>
+      <div class="card note">
+        <h3>Dijkstra, Prim and Greedy</h3>
+        <p>Dijkstra and Prim are also <strong>greedy</strong> algorithms (they always pick the minimum item from a
+          priority queue) and they are proven to give optimal answers. The traffic module shows the same greedy idea on a simple priority rule.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">Smart City Traffic Management System &middot; DAA Lab Mini Project &middot; Flask + Vanilla JavaScript + SVG</div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

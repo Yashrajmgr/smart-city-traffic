@@ -1,0 +1,40 @@
+{
+  "city": "Sample Smart City (fictional)",
+  "units": {
+    "distance": "km",
+    "travelTime": "min",
+    "trafficLevel": "vehicles/hour",
+    "capacity": "vehicles/hour"
+  },
+  "intersections": [
+    { "name": "Central Square",  "x": 450, "y": 310 },
+    { "name": "City Mall",       "x": 690, "y": 150 },
+    { "name": "Railway Station", "x": 130, "y": 110 },
+    { "name": "Bus Stand",       "x": 170, "y": 520 },
+    { "name": "University",      "x": 690, "y": 430 },
+    { "name": "Hospital",        "x": 440, "y": 520 },
+    { "name": "Airport",         "x": 880, "y": 530 },
+    { "name": "Market",          "x": 150, "y": 320, "labelPosition": "left" },
+    { "name": "Tech Park",       "x": 880, "y": 300, "labelPosition": "right" },
+    { "name": "City Park",       "x": 420, "y": 90 }
+  ],
+  "roads": [
+    { "id": "R1",  "source": "Railway Station", "destination": "City Park",      "distance": 4.2, "travelTime": 11, "trafficLevel": 900,  "capacity": 1500 },
+    { "id": "R2",  "source": "Railway Station", "destination": "Market",         "distance": 3.5, "travelTime": 10, "trafficLevel": 1650, "capacity": 1500 },
+    { "id": "R3",  "source": "Railway Station", "destination": "Central Square", "distance": 5.1, "travelTime": 14, "trafficLevel": 1900, "capacity": 2000 },
+    { "id": "R4",  "source": "Market",          "destination": "Central Square", "distance": 3.8, "travelTime": 13, "trafficLevel": 1840, "capacity": 1600 },
+    { "id": "R5",  "source": "Market",          "destination": "Bus Stand",      "distance": 2.9, "travelTime": 9,  "trafficLevel": 1300, "capacity": 1000 },
+    { "id": "R6",  "source": "Bus Stand",       "destination": "Hospital",       "distance": 3.6, "travelTime": 10, "trafficLevel": 700,  "capacity": 1000 },
+    { "id": "R7",  "source": "City Park",       "destination": "Central Square", "distance": 3.1, "travelTime": 8,  "trafficLevel": 600,  "capacity": 1200 },
+    { "id": "R8",  "source": "City Park",       "destination": "City Mall",      "distance": 4.4, "travelTime": 11, "trafficLevel": 520,  "capacity": 1300 },
+    { "id": "R9",  "source": "Central Square",  "destination": "City Mall",      "distance": 3.3, "travelTime": 8,  "trafficLevel": 1530, "capacity": 1800 },
+    { "id": "R10", "source": "Central Square",  "destination": "Hospital",       "distance": 3.4, "travelTime": 12, "trafficLevel": 1440, "capacity": 1200 },
+    { "id": "R11", "source": "Central Square",  "destination": "University",     "distance": 6.8, "travelTime": 15, "trafficLevel": 1125, "capacity": 1500 },
+    { "id": "R12", "source": "Hospital",        "destination": "University",     "distance": 3.0, "travelTime": 9,  "trafficLevel": 810,  "capacity": 900 },
+    { "id": "R13", "source": "City Mall",       "destination": "Tech Park",      "distance": 3.9, "travelTime": 6,  "trafficLevel": 1400, "capacity": 4000 },
+    { "id": "R14", "source": "City Mall",       "destination": "University",     "distance": 4.0, "travelTime": 10, "trafficLevel": 1040, "capacity": 1300 },
+    { "id": "R15", "source": "University",      "destination": "Airport",        "distance": 4.8, "travelTime": 10, "trafficLevel": 1300, "capacity": 2000 },
+    { "id": "R16", "source": "Tech Park",       "destination": "Airport",        "distance": 4.1, "travelTime": 7,  "trafficLevel": 1650, "capacity": 3000 },
+    { "id": "R17", "source": "University",      "destination": "Tech Park",      "distance": 4.6, "travelTime": 12, "trafficLevel": 900,  "capacity": 2000 }
+  ]
+}
